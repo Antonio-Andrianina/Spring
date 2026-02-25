@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Liste des Personnages</title>
+</head>
+<body>
+  <h1>Personnages Marvel</h1>
+  <ul id="character-list"></ul>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    // Requête GET avec Axios vers l'API FastAPI
+    axios.get('http://127.0.0.1:8000/characters')
+      .then(response => {
+        const characters = response.data;
+        const list = document.getElementById('character-list');
+
+        characters.forEach(char => {
+          const item = document.createElement('li');
+          item.textContent = `${char.name} (${char.realName}) - ${char.universe}`;
+          list.appendChild(item);
+        });
+      })
+      .catch(error => {
+        console.error('Erreur Axios:', error);
+      });
+  </script>
+</body>
+</html>
